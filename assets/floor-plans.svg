@@ -1,0 +1,159 @@
+<svg viewBox="0 0 880 1056" width="880" height="1056" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#1b4033" stroke-width="2" stroke-linejoin="round">
+  <title>The Chiltern. Drawing-room and reserve levels.</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" stroke="#5d7158" stroke-width=".58" opacity=".5"/>
+    </pattern>
+    <pattern id="masonry" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <rect width="8" height="8" fill="#d0d4be" stroke="none"/>
+      <path d="M0 0V8" stroke-width="3"/>
+    </pattern>
+    <pattern id="wood" width="123" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 0h123M0 16h123M32 0v16m61 0v16" opacity=".34" stroke-width=".88"/>
+    </pattern>
+    <pattern id="shelves" width="40" height="23" patternUnits="userSpaceOnUse">
+      <path d="M4 3v15m4 0V6m6-3v15m6 0L17 4m9-2v16m5-15v15m5 0V4" stroke-width="1.5"/>
+      <path d="M1 0v23" stroke-width="2.8"/>
+    </pattern>
+    <pattern id="bottles" width="22" height="22" patternUnits="userSpaceOnUse">
+      <rect width="22" height="22" fill="#d7ddc6"/>
+      <circle cx="11" cy="11" r="8" fill="#fffae8"/>
+      <circle cx="11" cy="11" r="3" fill="#889777" stroke-width="1"/>
+    </pattern>
+    <pattern id="stairs" width="120" height="13" patternUnits="userSpaceOnUse">
+      <path d="M0 0h120"/>
+    </pattern>
+    <pattern id="carpet" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#e7d4a9" stroke="none"/>
+      <path d="M12 1L23 12 12 23 1 12Z" stroke="#a48858" stroke-width="1.1"/>
+    </pattern>
+    <g id="shell">
+      <rect width="880" height="528" stroke="none" fill="url(#grid)"/>
+      <rect x="80" y="80" width="720" height="360" fill="url(#masonry)" stroke-width="3"/>
+      <rect x="94" y="94" width="692" height="332" stroke-width="2.7" fill="#f7f3e5"/>
+      <rect x="94" y="94" width="692" height="332" fill="url(#wood)"/>
+      <path d="M80 65V26m720 39V26M67 40h747M73 47l14-14m706 14 14-14M65 80H30m35 360H30M45 67v386M38 87l14-14M38 447l14-14M80 455v45m720-45v45M68 486h744m-739 7 14-14m706 14 14-14" stroke-width="1.7"/>
+      <g fill="#183c2d" stroke="none" font-family="Arial, sans-serif" font-size="23" text-anchor="middle" letter-spacing="2">
+        <text x="440" y="31">12 000</text>
+        <text transform="translate(35 260) rotate(-90)">6 000</text>
+        <text x="845" y="56" font-size="20">N</text>
+      </g>
+      <path d="M845 124V68l-15 44 15-6" fill="#254635"/>
+      <path d="M845 68l15 44-15-6"/>
+      <path d="M819 363h26v77h-26M836 389h9m-9 25h9"/>
+    </g>
+    <g id="letter">
+      <circle r="22" fill="#183d30" stroke="#fff9e6" stroke-width="2.5"/>
+    </g>
+    <g id="sofa" fill="#e0e5cf">
+      <rect width="153" height="62" rx="8"/>
+      <rect x="3" y="3" width="147" height="13" rx="5"/>
+      <rect x="3" y="18" width="12" height="41" rx="4"/>
+      <rect x="138" y="18" width="12" height="41" rx="4"/>
+      <rect x="17" y="18" width="39" height="41" rx="4"/>
+      <rect x="57" y="18" width="39" height="41" rx="4"/>
+      <rect x="97" y="18" width="39" height="41" rx="4"/>
+      <path d="M24 22l24 31M103 24l23 29" stroke-width=".83"/>
+    </g>
+    <g id="chair" fill="#c4cfb3">
+      <rect width="66" height="65" rx="11"/>
+      <rect x="13" y="14" width="40" height="48" rx="6" fill="#e5e6d1"/>
+      <path d="M4 22Q14 1 33 4t28 15M6 22v31m54-31v31"/>
+    </g>
+    <g id="cask">
+      <circle r="34" fill="#e5cfa5" stroke-width="2.6"/>
+      <circle r="29" stroke-width="1.4"/>
+      <path d="M-25 13h50m-50-26h50M-29 1h58M-15-24h30m-30 48h30" stroke-width="1.5"/>
+      <circle cy="-17" r="3" fill="#264837"/>
+    </g>
+    <g id="cooler">
+      <rect width="82" height="52" fill="#d4d7bf" stroke-width="2.4"/>
+      <path d="M1 46h80M41 3v43M15 49H2m67 0h11"/>
+      <path d="M1 54A41 41 0 0 0 42 95V54M81 54A41 41 0 0 1 40 95V54" stroke-width="1.35" stroke-dasharray="4 3"/>
+      <path d="M41 55v40"/>
+      <path d="M20 9v32M8 17l24 16M8 33l24-16M61 9v32M49 17l24 16M49 33l24-16" stroke-width="1.3"/>
+    </g>
+    <g id="lift">
+      <rect width="97" height="96" fill="url(#masonry)" stroke-width="2.5"/>
+      <rect x="9" y="9" width="79" height="77" fill="#e5e4d1"/>
+      <path d="M9 9l79 77m0-77L9 86M21 91h56" stroke-width="1.3"/>
+      <path d="M18 96h62" stroke="#f7f3e5" stroke-width="5"/>
+    </g>
+    <g id="door">
+      <path d="M0 0h75M0 75A75 75 0 0 0 75 0" stroke-width="1.7"/>
+      <path d="M0 2v73" stroke-width="1.5" stroke-dasharray="6 5"/>
+    </g>
+    <g id="a" fill="#fdf5db" stroke="none" font-size="25" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle">
+      <use href="#letter"/><text y="9">A</text>
+    </g>
+    <g id="b" fill="#fdf5db" stroke="none" font-size="25" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle">
+      <use href="#letter"/><text y="9">B</text>
+    </g>
+    <g id="c" fill="#fdf5db" stroke="none" font-size="25" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle">
+      <use href="#letter"/><text y="9">C</text>
+    </g>
+  </defs>
+
+  <g id="drawing-room">
+    <use href="#shell"/>
+    <rect x="535" y="94" width="13" height="206" fill="url(#masonry)" stroke-width="2.5"/>
+    <rect x="535" y="375" width="13" height="51" fill="url(#masonry)" stroke-width="2.5"/>
+    <use href="#door" x="548" y="300"/>
+    <g fill="url(#shelves)">
+      <rect x="94" y="94" width="180" height="24"/>
+      <rect x="365" y="94" width="170" height="24"/>
+      <rect x="550" y="94" width="118" height="24"/>
+    </g>
+    <path d="M274 94h91v34h-91z" fill="#cfceb6"/>
+    <rect x="286" y="95" width="66" height="23" fill="url(#masonry)"/>
+    <rect x="208" y="161" width="222" height="201" fill="url(#carpet)" stroke="#967344"/>
+    <use href="#sofa" x="240" y="158"/>
+    <use href="#sofa" transform="translate(158 329) rotate(-90)"/>
+    <use href="#chair" transform="translate(448 282) rotate(25)"/>
+    <use href="#chair" transform="translate(480 176) rotate(67)"/>
+    <circle cx="311" cy="276" r="44" fill="#eadac2"/>
+    <circle cx="311" cy="276" r="39"/>
+    <rect x="205" y="390" width="207" height="33" fill="url(#shelves)"/>
+    <circle cx="154" cy="161" r="17" fill="#dbc28e"/>
+    <circle cx="154" cy="161" r="4"/>
+    <use href="#lift" x="688" y="94"/>
+    <rect x="574" y="145" width="97" height="49" fill="#e8dcc5"/>
+    <rect x="598" y="151" width="47" height="7"/>
+    <path d="M618 159v8h13v-8m-31 16h43v9h-43z"/>
+    <use href="#chair" transform="translate(646 250) rotate(180) scale(.73)"/>
+    <rect x="652" y="259" width="126" height="166" fill="url(#stairs)"/>
+    <path d="M713 413V267m-9 19 9-19 9 19m-66 128V264m117 150V264" stroke-width="2.8"/>
+    <path d="M541 455v45m-7-7 14-14" stroke-width="1.7"/>
+    <g fill="#183c2d" stroke="none" font-size="22" font-family="Arial, sans-serif" text-anchor="middle" letter-spacing="2">
+      <text x="310" y="477">7 700</text><text x="672" y="477">4 300</text>
+    </g>
+    <use href="#a" x="312" y="276"/>
+    <use href="#b" x="579" y="224"/>
+    <use href="#c" x="737" y="142"/>
+  </g>
+
+  <g id="reserve" transform="translate(0 528)">
+    <use href="#shell"/>
+    <rect x="481" y="94" width="14" height="206" fill="url(#masonry)" stroke-width="2.5"/>
+    <rect x="481" y="375" width="14" height="51" fill="url(#masonry)" stroke-width="2.5"/>
+    <use href="#door" x="495" y="300"/>
+    <rect x="95" y="95" width="385" height="42" fill="url(#bottles)"/>
+    <rect x="95" y="145" width="43" height="279" fill="url(#bottles)"/>
+    <rect x="175" y="382" width="287" height="43" fill="url(#bottles)"/>
+    <use href="#cask" x="210" y="209"/><use href="#cask" x="300" y="209"/><use href="#cask" x="390" y="209"/>
+    <use href="#cask" x="210" y="303"/><use href="#cask" x="300" y="303"/><use href="#cask" x="390" y="303"/>
+    <use href="#cooler" x="508" y="96"/><use href="#cooler" x="595" y="96"/>
+    <use href="#lift" x="688" y="94"/>
+    <rect x="519" y="219" width="117" height="53" fill="#e4d2aa"/>
+    <path d="M577 220v52M521 226h113m-113 40h113"/>
+    <rect x="652" y="259" width="126" height="166" fill="url(#stairs)"/>
+    <path d="M713 273v140m-9-19 9 19 9-19m-66 20V264m117 150V264" stroke-width="2.8"/>
+    <path d="M488 455v45m-7-7 14-14" stroke-width="1.7"/>
+    <g fill="#183c2d" stroke="none" font-size="22" font-family="Arial, sans-serif" text-anchor="middle" letter-spacing="2">
+      <text x="284" y="477">6 800</text><text x="644" y="477">5 200</text>
+    </g>
+    <use href="#a" x="274" y="256"/>
+    <use href="#b" x="593" y="150"/>
+    <use href="#c" x="574" y="245"/>
+  </g>
+</svg>

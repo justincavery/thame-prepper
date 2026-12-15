@@ -1,0 +1,19 @@
+{
+  "name": "thame-preppers-society",
+  "description": "A fictional private members’ society in Thame, Oxfordshire",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build.mjs",
+    "preview": "vite preview",
+    "test": "playwright test",
+    "test:cost": "playwright test tests/transfer.spec.js",
+    "social": "node scripts/social.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "axe-core": "^4.14.1",
+    "vite": "^8.4.3"
+  }
+}

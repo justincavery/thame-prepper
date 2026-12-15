@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#d97706"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#ffffff">TP</text>
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#183c2d" d="M32 2Q43 9 59 8L57 31Q56 49 32 62Q8 49 7 31L5 8Q21 9 32 2Z"/>
+  <g fill="none" stroke="#f7edce" stroke-linejoin="round">
+    <path d="M32 7Q43 13 54 12L53 30Q51 46 32 57Q13 46 11 30L10 12Q21 13 32 7Z" stroke-width="2"/>
+    <path d="M20 21L42 43M21 43L43 21M21 24L24 21L20 17L17 20Z" stroke-width="3" stroke-linecap="round"/>
+    <path fill="#f7edce" d="M39 18L46 25Q51 21 46 15Z"/>
+    <path stroke-width="1.7" d="M32 13V22M28 17.5H36M32 42V51M28 46.5H36"/>
+  </g>
 </svg>
