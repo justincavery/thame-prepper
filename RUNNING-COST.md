@@ -14,22 +14,22 @@ Cloudflare’s [pricing for static asset requests](https://developers.cloudflare
 
 The visitor counts are planning assumptions. Each transfer column prices the same set of visits through one edition. For a mixed audience, add the respective shares. A surge of 10,000 complete photographic visits in an hour would transfer about 15 GB in that hour. The main multiplier is uncached image loads. We round the largest measured complete tour to 1.6 MB for the illustrated edition and 1.5 MB for Below stairs, using decimal units.
 
-A social crawler can also request HTML and a 117–212 kB landscape JPEG. The photographic landscape JPEG is 192 kB and the optional square is 333 kB. Fetching both on each of 1,000 scrapes would add roughly 0.53 GB of images. Lossless PNGs stay in GitHub. Bots, retries, device sizes, browsers without AVIF and caching affect transfer.
+A social crawler can also request HTML and a 117–212 kB landscape JPEG. The photographic landscape JPEG is 192 kB and the optional square is 333 kB. Fetching both on each of 1,000 scrapes would add roughly 0.53 GB of images. The lossless PNGs and optional MP4 stay in GitHub, outside the Pages deployment. Bots, retries, device sizes, browsers without AVIF and caching affect transfer.
 
 The quoted .co.uk registration was £5.50. The receipt and renewal price are unverified. The optional art build downloads public-domain assets and uses CPU time locally. Its electricity and development-machine charges are unknown. Neither a visit nor a routine site build renders a scene. There is no visitor-triggered compute, database, mail, payment, scheduled restock, image generation or external font request.
 
 ## Measured locally
 
-Run `npm run test:cost` from the checkout. The [Playwright checks](tests/transfer.spec.js) use the local production build in headless Chrome with Resource Timing. This measurement used `index-Y1vGZOB6.js`, `below-stairs-B6eVavIJ.js` and `society-CcrjLbye.js`. The table uses `transferSize` in bytes including Chrome’s allowance for headers. The full tour already includes the first page.
+Run `npm run test:cost` from the checkout. The [Playwright checks](tests/transfer.spec.js) use the local production build in headless Chrome with Resource Timing. This measurement used `index-Y1vGZOB6.js`, `below-stairs-sr-nWG9n.js` and `society-CcrjLbye.js`. The table uses `transferSize` in bytes including Chrome’s allowance for headers. The full tour already includes the first page.
 
 | Edition | Viewport and pixel ratio | Cold entry | Cold full tour | Same-browser repeat | Full resource entries |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Illustrated | 390 × 844 at 3× | 803,273 | 1,596,618 | 6,300 | 21 |
-| Below stairs | 390 × 844 at 3× | 748,433 | 1,001,520 | 6,000 | 20 |
+| Below stairs | 390 × 844 at 3× | 748,544 | 1,001,631 | 6,000 | 20 |
 | Illustrated | 1440 × 900 at 1× | 503,432 | 1,111,789 | 6,300 | 21 |
-| Below stairs | 1440 × 900 at 1× | 702,355 | 888,654 | 6,000 | 20 |
+| Below stairs | 1440 × 900 at 1× | 702,466 | 888,765 | 6,000 | 20 |
 | Illustrated | 1440 × 900 at 2× | 1,035,394 | 1,352,721 | 6,000 | 20 |
-| Below stairs | 1440 × 900 at 2× | 1,244,440 | 1,497,527 | 6,000 | 20 |
+| Below stairs | 1440 × 900 at 2× | 1,244,551 | 1,497,638 | 6,000 | 20 |
 
 The tour loads the illustrated close-up where present, both storeys of the plan and all sections, including the lazy-loaded images. The original edition downloads none of the new photos. In both editions three rounds of quote changes, standing orders and personalised cards made **zero additional requests**. Advancing the page clock by 24 hours also made **zero additional requests**. All observed page requests were local GETs. A social share, cache eviction or reload can bring a new request. The test does not measure concurrent hosting capacity, CDN cache behaviour, supplier counters or an invoice.
 

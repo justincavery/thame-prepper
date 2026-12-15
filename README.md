@@ -52,6 +52,8 @@ These public links each have a separate Open Graph and X card in the initial HTM
 
 The [Facebook draft](sharing/facebook.txt) points to the photographic edition. Check the destination after a Direct Upload before sharing it. The [illustrated](sharing/square.png) and [photographic](sharing/below-stairs-square.png) square cards measure 1200 × 1200. Both pages advertise the landscape picture first and the square as an alternative. Each app determines its own crop. The static site serves smaller JPEGs from `public/` for link previews. The lossless PNGs in `sharing/` are for posting directly.
 
+The [15-second portrait film](sharing/below-stairs.mp4) is a silent 1080 × 1920 MP4 for a Facebook Story or Reel. It shows the name slipping behind the roof, the drawing room, the cellar and the Thursday deadline. Its closing frame uses the Society’s main domain. The film stays out of the web build.
+
 ## Cloudflare Pages
 
 The production project is `thame-preppers-society`, with `main` as its production branch. It uses Direct Upload. A GitHub push alone does not publish changes. To prepare and check the production build locally, run
@@ -108,3 +110,5 @@ npm run social
 ```
 
 The last command alone rebuilds all sharing JPEGs and PNGs from the [illustrated](illustration/social.html) and [photographic](photography/social.html) layouts and [card definitions](scripts/cards.mjs) in headless Chrome. Use `npm run social -- --below-stairs` for just the photographic pair. Check the generated images and rerun the tests before committing changes to them.
+
+To rebuild the portrait film, see the [optional film instructions](photography/README.md#portrait-film). Ordinary site builds need neither Blender nor FFmpeg.

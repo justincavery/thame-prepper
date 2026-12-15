@@ -1,0 +1,55 @@
+/* A silent 9:16 invitation. Keep the text away from social app controls.
+   The production scroller still positions the name, house, lawn and room. */
+html { scroll-behavior: auto }
+.evening .masthead, .invitation .descend { display: none }
+.floor-copy { visibility: hidden }
+.evening-sky { filter: brightness(.91) }
+.lawn #headline { top: 30.5%; font-size: 17.9vw; text-shadow: 0 2px 32px #0e222f3d }
+.invitation { bottom: 20% }
+.invitation p { font-size: 6.7vw; line-height: 1.07 }
+.salon-view img { height: 100% }
+.salon-view:after { background: linear-gradient(transparent 46%,#090904b8 72%,#0b100dfa 96%) }
+
+#imprint, .plate, .line { position: fixed; z-index: 6; pointer-events: none }
+#imprint {
+  top: 8%;
+  left: 44.25%;
+  width: 11.5%;
+  height: auto;
+  filter: invert(1) sepia(.65) saturate(.43) brightness(1.13);
+}
+.plate { inset: 0; overflow: hidden }
+.plate img { width: 100%; height: 100%; object-fit: cover; will-change: transform }
+.plate:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%,#090b07af 71%,#090d0bfa 99%);
+}
+.supper img { object-position: 32% 50% }
+.supper:after { background: linear-gradient(transparent 35%,#110f0d21 44%,#080d0cdb 63%,#080d0c 96%) }
+.line {
+  width: 100%;
+  bottom: 21%;
+  text-align: center;
+  color: var(--ivory);
+  font: 400 8.6vw/1.055 var(--serif);
+  letter-spacing: -.042em;
+  text-shadow: 0 2px 25px #0a0c0880;
+}
+.line em { display: block; color: #f7dfb3 }
+.line small {
+  display: block;
+  font: 450 3.8vw/1.2 var(--sans);
+  letter-spacing: .01em;
+  margin-top: 6.5vw;
+}
+.line small:before {
+  content: "";
+  display: block;
+  width: 12%;
+  height: 2px;
+  margin: 0 auto 4.5vw;
+  background: #e8c788b5;
+}
+#expiry { font-size: 8.2vw; bottom: 21% }

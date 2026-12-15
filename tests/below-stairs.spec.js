@@ -32,7 +32,8 @@ test.afterEach(async ({ page }) => {
 test('the name, house, invitation and room descriptions fit phones, tablets and wide screens', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Thame Preppers Society')
   for (const [width, height] of [
-    [320, 568], [375, 667], [390, 844], [430, 932], [490, 700], [533, 800], [540, 800],
+    [320, 320], [320, 457], [320, 568], [360, 390], [360, 520], [390, 500], [600, 550],
+    [375, 667], [390, 844], [430, 932], [490, 700], [533, 800], [540, 800],
     [568, 320], [667, 375], [844, 390], [768, 1024], [950, 950], [1080, 950], [1366, 768],
     [1440, 900], [1920, 1080], [2560, 1080],
   ]) {
@@ -46,6 +47,7 @@ test('the name, house, invitation and room descriptions fit phones, tablets and 
       await new Promise(resolve => requestAnimationFrame(resolve))
       await house.decode()
       const terrace = area('.terrace')
+      const cropHeight = innerWidth <= innerHeight ? 720 : 528
       const title = area('h1')
       const invitation = area('.invitation')
       const lawn = area('.lawn')
@@ -58,19 +60,22 @@ test('the name, house, invitation and room descriptions fit phones, tablets and 
       return {
         scrollWidth: document.documentElement.scrollWidth,
         clearOfMenu: title.top >= area('.masthead').bottom - 2,
-        clearOfRoof: title.bottom < terrace.y + terrace.height * (75 / (innerWidth <= innerHeight ? 720 : 528)),
+        clearOfRoof: title.bottom < terrace.y + terrace.height * 75 / cropHeight,
+        clearOfDoor: invitation.top > terrace.y + terrace.height * 220 / cropHeight + 8,
         titleFits: document.querySelector('h1').scrollWidth <= innerWidth + 1,
         fullBleed: terrace.left <= 1 && terrace.right >= lawn.right - 1 && terrace.bottom >= lawn.bottom - 1,
         invitation: !!owner.closest('.invitation') && invitation.bottom <= innerHeight,
         readable: ['#bunker', '.reserve-room .floor-copy'].every(selector => {
           const frame = area(selector)
           const words = area(selector + ' > div')
-          return words.top >= frame.top && words.right < frame.right
+          const link = area(selector + ' .descend')
+          return words.top >= frame.top && words.right < frame.right &&
+            link.right <= frame.right && link.bottom <= frame.bottom
         }),
       }
     })
     expect(layout, width + ' × ' + height).toEqual({
-      scrollWidth: width, clearOfMenu: true, clearOfRoof: true, titleFits: true,
+      scrollWidth: width, clearOfMenu: true, clearOfRoof: true, clearOfDoor: true, titleFits: true,
       fullBleed: true, invitation: true, readable: true,
     })
   }

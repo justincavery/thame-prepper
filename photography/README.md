@@ -4,7 +4,7 @@ The production site uses the finished AVIF and WebP files in [assets/estate](../
 
 ## The house
 
-The façade and some of the planting come from the 925 × 620 reference photograph supplied for this project. The original photograph stays with its owner. Rebuilding the exterior requires the same crop and permission to use it. Changing the house means redrawing the masks in [estate.py](estate.py).
+The façade and some of the planting come from the 925 × 620 reference photograph supplied for this project. The original photograph is excluded from the repository. Rebuilding the exterior requires the same crop and permission to use it. Changing the house means redrawing the masks in [estate.py](estate.py).
 
 The source image is sampled in its original pixel coordinates. The chimney, gables, glazing, terrace and shrubs have separate masks. The compositing script relights the brickwork, places lamps behind the window bars and builds a sloping lawn from the original grass, a meadow and a grass texture. The dusk sky is a separate image. The browser places real type between the sky and the transparent foreground.
 
@@ -55,9 +55,15 @@ npm test
 
 Review the phone and landscape crops in both editions after changes. Images may differ slightly across Blender builds, denoisers and library versions.
 
+## Portrait film
+
+The optional [film renderer](../scripts/film.mjs) opens the single-file tour offline in headless Chrome. It scrolls the actual page, uses [film.css](film.css) to replace the navigation with captions and adds the cellar and supper shots. The final film has no audio.
+
+From the project root, run `npm run film -- --proof` to check seven frames under `photography/work/`. To encode the [15-second MP4](../sharing/below-stairs.mp4), run `npm run film` with FFmpeg on the command path or `FFMPEG` set to the executable. The export used FFmpeg 7.0.2 with libx264 at 30 frames per second. It needs no Python packages, raw photos or external requests.
+
 ## Source credits
 
-- The owner supplied the house reference. Its use here is separate from the public-domain inputs.
+- The project’s supplied house photograph is separate from the public-domain inputs.
 - [Poly Haven](https://polyhaven.com/license) supplies the CC0 panoramas, textures and models. The panorama sources are [Kloppenheim 06](https://polyhaven.com/a/kloppenheim_06), [Lythwood Field](https://polyhaven.com/a/lythwood_field), [Hilly Terrain 01](https://polyhaven.com/a/hilly_terrain_01) and [Evening Meadow](https://polyhaven.com/a/evening_meadow). [sources.py](sources.py) lists the exact texture and furniture identifiers, resolves their 2K diffuse maps and 1K glTF models and checks each file against the supplier’s checksum. Each asset page uses `https://polyhaven.com/a/` followed by its identifier.
 - The [Ushak carpet](https://www.rawpixel.com/image/8556258/ushak-carpet-with-unusual-overall-pattern), [burning logs](https://www.rawpixel.com/image/5927681/photo-image-public-domain-house-fire) and [Labrador portrait](https://www.rawpixel.com/image/5904396/photo-image-public-domain-dog-free) are Rawpixel public-domain images indexed by Openverse as CC0 1.0. [chair.py](chair.py) grades the portrait for its circular mount.
 - [Bodoni Moda](https://github.com/indestructible-type/Bodoni) Latin 600 comes from [Fontsource](https://fontsource.org/fonts/bodoni-moda). Bodoni Moda, Newsreader and DM Sans are bundled with their [Open Font Licences](../assets/fonts).
