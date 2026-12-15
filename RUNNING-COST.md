@@ -33,6 +33,12 @@ Run `npm run test:cost` from the checkout. The [Playwright checks](tests/transfe
 
 The tour loads the illustrated close-up where present, both storeys of the plan and all sections, including the lazy-loaded images. The original edition downloads none of the new photos. In both editions three rounds of quote changes, standing orders and personalised cards made **zero additional requests**. Advancing the page clock by 24 hours also made **zero additional requests**. All observed page requests were local GETs. A social share, cache eviction or reload can bring a new request. The test does not measure concurrent hosting capacity, CDN cache behaviour, supplier counters or an invoice.
 
+## Live deployment check
+
+On 15 December 2026, a headless Chrome visit to [Below stairs](https://thameprepperssociety.co.uk/below-stairs) on Cloudflare Pages measured 1,002,006 transferred bytes at 390 × 844 and 3× pixel density, and 889,138 bytes at 1440 × 900 and 1×. Each fresh browser context recorded 22 same-origin entries. The visit included the scroll reveal, both rooms, the cellar plan, a quotation, a change to the delivery interval and a membership card. Readings were taken before returning to the illustrated site.
+
+The five live pages and 66 other static files matched the production build at `59d84e5`. These browser and file checks do not measure total account traffic or billing.
+
 ## Limits and checks after launch
 
 - The build has 71 files. Its largest asset is 732,264 bytes. The [Pages Free limits](https://developers.cloudflare.com/pages/platform/limits/) are 20,000 files, 25 MiB per file, one concurrent build and 500 builds per month. The site builds locally and uploads the output. Visits and pushes trigger no cloud builds.

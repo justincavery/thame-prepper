@@ -50,7 +50,7 @@ These public links each have a separate Open Graph and X card in the initial HTM
 | [Membership](https://thameprepperssociety.co.uk/membership) | [What would you save first?](sharing/membership.png) |
 | [Below stairs](https://thameprepperssociety.co.uk/below-stairs) | [The secret under the lawn](sharing/below-stairs.png) |
 
-The [Facebook draft](sharing/facebook.txt) links to the live illustrated homepage. To share the photographic edition, swap the last line for `https://thameprepperssociety.co.uk/below-stairs` once a Direct Upload has been verified. Check that the link’s preview shows the house at dusk.
+The [Facebook draft](sharing/facebook.txt) links to [Below stairs](https://thameprepperssociety.co.uk/below-stairs). Its preview shows the house at dusk and the drawing room beneath the lawn. To share the illustrated edition, use [the homepage](https://thameprepperssociety.co.uk/).
 
 The [illustrated](sharing/square.png) and [photographic](sharing/below-stairs-square.png) square cards measure 1200 × 1200. Both pages advertise the landscape picture first and the square as an alternative. Each app determines its own crop. The static site serves smaller JPEGs from `public/` for link previews. The lossless PNGs in `sharing/` are for posting directly.
 
