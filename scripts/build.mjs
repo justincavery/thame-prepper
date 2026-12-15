@@ -1,6 +1,6 @@
 import { build } from 'vite'
 import { copyFile, readFile, writeFile } from 'node:fs/promises'
-import { cards, metadata } from './cards.mjs'
+import { belowStairs, cards, metadata } from './cards.mjs'
 
 // A link from a Pages preview or www should point at the public address.
 const site = new URL(process.env.SITE_URL || 'https://thameprepperssociety.co.uk')
@@ -8,8 +8,8 @@ if (!['https:', 'http:'].includes(site.protocol) || site.username || site.passwo
   throw new Error('SITE_URL must be the public origin of the site, including https://')
 }
 
-await build({ build: { assetsInlineLimit: 0 } })
-for (const font of ['dmsans', 'newsreader']) {
+await build()
+for (const font of ['dmsans', 'newsreader', 'bodoni-moda']) {
   await copyFile('assets/fonts/' + font + '-OFL.txt', 'dist/assets/' + font + '-OFL.txt')
 }
 
@@ -17,10 +17,12 @@ const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').r
 
 // Emit complete HTML before the first request. The browser and crawlers receive
 // the same document, with a different title, picture and starting section.
-const template = await readFile('dist/index.html', 'utf8')
+const illustrated = await readFile('dist/index.html', 'utf8')
+const photographic = await readFile('dist/below-stairs.html', 'utf8')
 const marker = '<!-- Sharing metadata -->'
-if (!template.includes(marker)) throw new Error('The sharing metadata placeholder is missing.')
-for (const card of cards) {
+for (const card of [...cards, belowStairs]) {
+  const template = card === belowStairs ? photographic : illustrated
+  if (!template.includes(marker)) throw new Error('The sharing metadata placeholder is missing.')
   const home = card.path === '/'
   const url = new URL(card.path, site).href
   const title = escape(card.title)

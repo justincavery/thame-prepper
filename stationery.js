@@ -53,7 +53,7 @@ export function createMembershipCard(canvas, name, title, number) {
   const { context, text, line, middle, diamond } = page(canvas, forest, gold)
   const crest = document.querySelector('.brand img')
   const horizon = document.querySelector('.horizon')
-  if (horizon.naturalWidth) {
+  if (horizon?.naturalWidth) {
     context.globalAlpha = .5
     context.drawImage(horizon, 45, 547, 1350, 270)
     context.globalAlpha = 1

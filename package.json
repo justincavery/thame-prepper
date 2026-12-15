@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/build.mjs",
+    "standalone": "node scripts/standalone.mjs",
     "preview": "vite preview",
     "test": "playwright test",
     "test:cost": "playwright test tests/transfer.spec.js",

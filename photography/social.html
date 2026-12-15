@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<title>Thame Preppers Society — Below stairs</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../below-stairs.css">
+<style>
+  body { background: #100e0b; overflow: hidden }
+  body::after { display: none }
+  .card { position: relative; width: 1200px; height: 630px; color: #fff9e9; text-align: center; overflow: hidden }
+  .card:not(:target) { display: none }
+  .card img { position: absolute; max-width: none }
+  .card h1 { font: 600 94px/1 'Bodoni Moda', serif; white-space: nowrap; letter-spacing: -.05em; position: relative; top: 14px; text-shadow: 0 2px 12px #172e374a }
+  .sky { top: 0; width: 100%; height: 317px; object-fit: cover; object-position: center bottom; filter: brightness(.87) }
+  .ground { position: absolute; inset: 0 0 auto; height: 322px; overflow: hidden }
+  .ground img { left: 50%; width: 1300px; transform: translateX(-50%); top: 52px }
+  .ground::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 88%,#0a1413) }
+  .clubroom { top: 298px; width: 100%; height: 406px; object-fit: cover; object-position: 50% 46% }
+  .roots { width: 100%; height: 96px; left: 0; top: 321px }
+  #below-stairs h1 { background: linear-gradient(#0b20345c,transparent); padding: 14px 0 42px; top: 0 }
+  #below-stairs .wings { position: absolute; inset: 304px 0 0; overflow: hidden; background: #0a0807 }
+  #below-stairs .wings img { height: 432px; top: -25px; width: auto; filter: brightness(.67) }
+  #below-stairs .wings img:first-child { left: 0 }
+  #below-stairs .wings img:last-child { right: 0 }
+  #below-stairs .clubroom { top: 321px; width: 648px; height: auto; left: 276px; box-shadow: 0 0 0 12px #160f09,0 0 0 13px #483729, 0 4px 14px 22px #0e080693 }
+  #below-stairs::after { content: ''; position: absolute; inset: 338px 0 0; background: linear-gradient(90deg,#0b0a0873,transparent 28%,transparent 72%,#0b0a0873),linear-gradient(transparent 85%,#06090970) }
+  #below-stairs-square { height: 1200px }
+  #below-stairs-square .sky { height: 510px }
+  #below-stairs-square .ground { height: 580px }
+  #below-stairs-square .ground img { top: 146px; width: 1800px }
+  #below-stairs-square h1 { top: 57px }
+  #below-stairs-square .clubroom { top: 562px; width: 100%; height: auto }
+  #below-stairs-square .roots { top: 579px; height: 147px }
+  #below-stairs-square p {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 120px 24px 44px;
+    background: linear-gradient(transparent,#0b0e0dfa);
+    font: 400 52px/1 var(--serif);
+    letter-spacing: -.036em;
+  }
+</style>
+<body>
+  <div class="card" id="below-stairs">
+    <img class="sky" src="../assets/estate/evening-2000.webp" alt="">
+    <div class="wings">
+      <img src="../assets/estate/cellar-1440.webp" alt="">
+      <img src="../assets/estate/cellar-1440.webp" alt="">
+    </div>
+    <img class="clubroom" src="../assets/estate/drawing-1440.webp" alt="">
+    <div class="ground"><img src="../assets/estate/hill-1800.webp" alt=""></div>
+    <img class="roots" src="../assets/estate/roots-1800.webp" alt="">
+    <h1>Thame Preppers Society</h1>
+  </div>
+  <div class="card" id="below-stairs-square">
+    <img class="sky" src="../assets/estate/evening-2000.webp" alt="">
+    <img class="clubroom" src="../assets/estate/drawing-1440.webp" alt="">
+    <div class="ground"><img src="../assets/estate/hill-1800.webp" alt=""></div>
+    <img class="roots" src="../assets/estate/roots-1800.webp" alt="">
+    <h1>Thame Preppers Society</h1>
+    <p>The end of the world, <em>in good taste.</em></p>
+  </div>
+</body>
+</html>

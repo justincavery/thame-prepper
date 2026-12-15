@@ -1,0 +1,16 @@
+      <div class="standing-order">
+        <fieldset>
+          <legend>The Waitrose standing order</legend>
+          <div class="segments">
+            <label><input type="radio" name="frequency" value="weekly" checked><span>Weekly</span></label>
+            <label><input type="radio" name="frequency" value="fortnightly"><span>Fortnightly</span></label>
+            <label><input type="radio" name="frequency" value="monthly"><span>Monthly</span></label>
+          </div>
+        </fieldset>
+        <div class="delivery" aria-live="polite" aria-atomic="true">
+          <p id="frequency-comment">Fresh tagliatelle every week. A very reassuring arrangement.</p>
+          <p><strong id="delivery-total">£385</strong> per delivery</p>
+        </div>
+        <button type="button" class="button solid" data-dialog="manifest">Review Standing Order <svg class="icon" aria-hidden="true"><use href="#out"/></svg></button>
+        <p class="order-status" role="status"></p>
+      </div>

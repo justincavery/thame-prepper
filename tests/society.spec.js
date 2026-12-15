@@ -328,15 +328,19 @@ test('all sections have valid links', async ({ page }) => {
   expect(missing).toEqual([])
 })
 
-for (const name of ['society', 'bunker', 'provisions', 'membership']) {
-  test('the ' + name + ' share link has static metadata, working images and the correct landing position', async ({ page }) => {
+for (const name of ['society', 'bunker', 'provisions', 'membership', 'below-stairs']) {
+  test('the ' + name + ' share link has static metadata, working images and the correct landing position', async ({ page, request }) => {
     const home = name === 'society'
     const path = home ? '/' : '/' + name
     const site = process.env.SITE_URL || 'https://thameprepperssociety.co.uk'
     const canonical = new URL(path, site).href
     await page.setViewportSize(phone)
-    const response = await page.goto(path)
+    // Fetch independently of the browser cache. A repeat navigation in
+    // Firefox can yield a 304 with no readable response body.
+    const response = await request.get(path, { headers: { 'User-Agent': 'facebookexternalhit/1.1' } })
+    expect(response.status()).toBe(200)
     const source = await response.text()
+    await page.goto(path)
     // Confirm the initial HTML includes everything a crawler needs without JS.
     expect(source).toContain('<meta property="og:url" content="' + canonical + '">')
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', canonical)
@@ -345,13 +349,13 @@ for (const name of ['society', 'bunker', 'provisions', 'membership']) {
       expect(value.length).toBeGreaterThan(10)
       await expect(page.locator('meta[name="twitter:' + tag + '"]')).toHaveAttribute('content', value)
     }
-    const ids = home ? ['society', 'square'] : [name]
+    const ids = home ? ['society', 'square'] : name === 'below-stairs' ? [name, 'below-stairs-square'] : [name]
     await expect(page.locator('meta[property="og:image"]')).toHaveCount(ids.length)
     for (const [i, id] of ids.entries()) {
       const imageURL = new URL(id + '.jpg', site).href
       expect(source).toContain('<meta property="og:image" content="' + imageURL + '">')
       const tag = property => page.locator('meta[property="og:image' + property + '"]').nth(i)
-      const height = id === 'square' ? 1200 : 630
+      const height = id.endsWith('square') ? 1200 : 630
       await expect(tag('')).toHaveAttribute('content', imageURL)
       await expect(tag(':type')).toHaveAttribute('content', 'image/jpeg')
       await expect(tag(':height')).toHaveAttribute('content', String(height))
@@ -365,7 +369,7 @@ for (const name of ['society', 'bunker', 'provisions', 'membership']) {
       expect(dimensions).toEqual([1200, height])
     }
     await page.evaluate(() => document.fonts.ready)
-    await expect(page.locator(home ? '#headline' : '#' + name + '-heading')).toBeInViewport()
+    await expect(page.locator(home || name === 'below-stairs' ? '#headline' : '#' + name + '-heading')).toBeInViewport()
   })
 }
 

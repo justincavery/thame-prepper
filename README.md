@@ -6,10 +6,12 @@
 
 A fictional private members’ society in Thame, Oxfordshire. This is a [Simple Things](https://simplethin.gs/) experiment in illustration, web design and interaction. The running joke is how long any of us could survive without Waitrose.
 
+![Below stairs, with the drawing room and wine cellar hidden under the lawn](public/below-stairs.jpg)
+
 ## Take the tour
 
-- Open the house illustration to look around. Swipe the picture, use the arrows or press the left and right arrow keys.
-- Scroll through the Chiltern to separate the orangery, drawing room and reserve cellar. Use the numbered markers, range control or floor plans to inspect the details. Reduced motion starts with the floors apart.
+- **The illustrated edition** at `/` opens with a house you can inspect. Swipe the picture or use the arrow keys to visit each room. Scroll through the Chiltern to separate the orangery, drawing room and reserve cellar. Use the numbered markers, range control or floor plans to inspect the details. Reduced motion starts with the floors apart.
+- **Below stairs** at `/below-stairs` opens at dusk. Scroll to tuck the name behind the roof, peel the garden up and step into the drawing room. Use the links to jump straight to the rooms. With reduced motion or a very short viewport, the pictures follow one another in normal page order.
 - Make an itemised quotation, organise a fictional food delivery or answer the membership question. The quote and personalised membership card download as PNGs.
 
 All three activities run in the browser. Refreshing clears the page’s in-memory records. There are no accounts, analytics, payments, scheduled jobs or connections to retailers. Names entered for membership cards stay on the device. The drawings are fictional and have no construction use.
@@ -23,13 +25,16 @@ npm ci
 npm run dev
 ```
 
-The browser runs plain HTML, CSS and JavaScript. Vite handles local development and produces the static site. All fonts and illustrations are included in the repository.
+The browser runs plain HTML, CSS and JavaScript. Vite handles local development and produces the static site. All fonts and finished images are included in the repository. Open `/below-stairs` on the same development origin to try the photographic version.
+
+For an offline proof, run `npm run standalone` and open `photography/work/below-stairs.html` in a browser. This file bundles the interactive photographic edition, fonts and large WebP crops. The footer links to Simple Things and the illustrated site still need internet access. Deploy the ordinary production build to Pages.
 
 | To edit | Start with |
 | --- | --- |
-| Copy, navigation, plans and quote options | [index.html](index.html) |
+| Illustrated page and house tour | [index.html](index.html) and [main.js](main.js) |
+| Photographic page, responsive crops and scroll reveal | [below-stairs.html](below-stairs.html), [below-stairs.css](below-stairs.css) and [below-stairs.js](below-stairs.js) |
 | Typography, breakpoints, print textures and motion | [styles.css](styles.css) |
-| Room captions, scroll behaviour, delivery pricing and membership titles | [main.js](main.js) |
+| Shared forms, plans, quotation and delivery pricing, membership titles | [includes](includes), [society.js](society.js) and the [Vite include plugin](vite.config.js) |
 | Downloadable stationery | [stationery.js](stationery.js) |
 | Scaled drawing-room and cellar illustrations | [assets/floor-plans.svg](assets/floor-plans.svg) |
 
@@ -43,8 +48,9 @@ These public links each have a separate Open Graph and X card in the initial HTM
 | [The Chiltern](https://thameprepperssociety.co.uk/bunker) | [The exploded bunker](sharing/bunker.png) |
 | [Provisions](https://thameprepperssociety.co.uk/provisions) | [Eat by Thursday](sharing/provisions.png) |
 | [Membership](https://thameprepperssociety.co.uk/membership) | [What would you save first?](sharing/membership.png) |
+| [Below stairs](https://thameprepperssociety.co.uk/below-stairs) | [The secret under the lawn](sharing/below-stairs.png) |
 
-There is also a [1200 × 1200 square edition](sharing/square.png). The home page advertises the landscape picture first and the square as an alternative. Each app determines its own crop. The static site serves smaller JPEGs from `public/` for link previews. The lossless PNGs in `sharing/` are for posting directly.
+The [Facebook draft](sharing/facebook.txt) points to the photographic edition. Check the destination after a Direct Upload before sharing it. The [illustrated](sharing/square.png) and [photographic](sharing/below-stairs-square.png) square cards measure 1200 × 1200. Both pages advertise the landscape picture first and the square as an alternative. Each app determines its own crop. The static site serves smaller JPEGs from `public/` for link previews. The lossless PNGs in `sharing/` are for posting directly.
 
 ## Cloudflare Pages
 
@@ -66,7 +72,7 @@ npm run build
 npx wrangler@4 pages deploy dist --project-name thame-preppers-society --branch main --commit-hash "$(git rev-parse HEAD)"
 ```
 
-Verify the four public links and their `og:image` URLs. For a cached preview, use the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) to request a fresh scrape. See the [running cost and transfer checks](RUNNING-COST.md) for sizing and hosting assumptions.
+Verify all five public links, their canonical URLs and their `og:image` files. An unknown path can return the homepage with a 200 response on Pages. For a cached preview, use the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) to request a fresh scrape. See the [running cost and transfer checks](RUNNING-COST.md) for sizing and hosting assumptions.
 
 ## Tests
 
@@ -81,14 +87,16 @@ To also run the functional suite in Firefox and WebKit, install the browser bina
 
 ```sh
 npx playwright install firefox webkit
-CROSS_BROWSER=1 npm test -- tests/society.spec.js
+CROSS_BROWSER=1 npm test -- tests/society.spec.js tests/below-stairs.spec.js
 ```
 
-The suite checks layouts from 320 to 1920 CSS pixels, keyboard and touch input, the animated and reduced-motion views, floor selection and zoom, quotes, delivery arithmetic, local card generation, the image metadata and axe accessibility rules for the page and its dialogues. Resource Timing checks use Chrome for comparable readings. Browser emulation and automated checks complement testing on physical phones and with assistive technology.
+The suite checks layouts from 320 to 2560 CSS pixels, keyboard and touch input, phone rotation, the animated and reduced-motion views, image formats, floor selection and zoom, quotes, delivery arithmetic, local card generation, social metadata and axe accessibility rules. Resource Timing checks use Chrome for comparable readings. Browser emulation and automated checks complement testing on physical phones and with assistive technology.
 
 ## Artwork
 
-The finished files live in [assets/art](assets/art). The [illustration sources](illustration) draw the grounds, furnished rooms, architectural layers, skyline and provisions using Cairo paths, seeded textures and washes. The crest, plans and membership illustrations are editable SVGs. Newsreader and DM Sans are served locally with their [Newsreader](assets/fonts/newsreader-OFL.txt) and [DM Sans](assets/fonts/dmsans-OFL.txt) Open Font Licences.
+The [photographic sources and credits](photography/README.md) cover the house composite, three Blender scenes, custom packaging and chairman’s portrait. The finished files live in [assets/estate](assets/estate). The masthead uses [Bodoni Moda](assets/fonts/bodoni-moda-OFL.txt).
+
+The [illustration sources](illustration) draw the grounds, furnished rooms, architectural layers, skyline and provisions using Cairo paths, seeded textures and washes. The finished illustrations live in [assets/art](assets/art). The crest, plans and membership illustrations are editable SVGs. Newsreader and DM Sans are served locally with their [Newsreader](assets/fonts/newsreader-OFL.txt) and [DM Sans](assets/fonts/dmsans-OFL.txt) Open Font Licences.
 
 Only rebuild the illustrations when changing them. The optional renderer needs Python 3.12 or newer, the Cairo library and Liberation Serif for the tiny labels. It writes over the generated files in `assets/art/`. On a fresh checkout with the npm packages installed, run
 
@@ -99,4 +107,4 @@ python3 -m venv .venv
 npm run social
 ```
 
-The last command alone rebuilds all sharing JPEGs and PNGs from [the card layouts](illustration/social.html) and [card definitions](scripts/cards.mjs) in headless Chrome. Check the generated images and rerun the tests before committing changes to them.
+The last command alone rebuilds all sharing JPEGs and PNGs from the [illustrated](illustration/social.html) and [photographic](photography/social.html) layouts and [card definitions](scripts/cards.mjs) in headless Chrome. Use `npm run social -- --below-stairs` for just the photographic pair. Check the generated images and rerun the tests before committing changes to them.

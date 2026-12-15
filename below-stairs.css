@@ -1,0 +1,384 @@
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url('./assets/fonts/bodoni-moda-600.woff2') format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+.evening {
+  --night: #101f1b;
+  --ivory: #fff9e9;
+  --paper: #f6f1e7;
+  --inset: clamp(22px, 4vw, 94px);
+  --screen: 100vh;
+  --screen: 100svh;
+}
+.evening::after { display: none }
+.evening :is(main,header) ::selection { color: var(--night); background: var(--gold) }
+.evening :is(header,main) .button { border-radius: 100px; gap: 1.6em; min-height: 3.55em; font-weight: 500 }
+.evening .masthead {
+  position: absolute;
+  inset: 0 var(--inset) auto;
+  padding: clamp(12px,2.4vh,30px) 0;
+  color: var(--ivory);
+  border-color: #fff9e94d;
+  z-index: 4;
+}
+.evening .brand { gap: .75rem }
+.evening .brand img { width: clamp(42px,4.2vw,72px); filter: invert(1) sepia(.65) saturate(.43) brightness(1.13) }
+.evening .brand span,.evening .menu-toggle,.descend {
+  font: 550 clamp(.65rem,.79vw,.82rem)/1.4 var(--sans);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.evening .brand span { padding-top: 0 }
+.evening .masthead .apply { border-color: #fff9e98a; gap: 1.28em; min-height: 3.14em }
+.evening .masthead nav a::after { background: currentColor }
+.evening .masthead nav a { font-weight: 450 }
+.evening .masthead a:focus-visible { outline-color: currentColor }
+@media (min-width: 931px) {
+  .evening .masthead { display: grid; grid-template-columns: 1fr auto 1fr }
+  .evening .brand { justify-self: start }
+  .evening .masthead nav { margin-left: 0 }
+  .evening .apply { justify-self: end }
+}
+
+/* The house and the drawing room share a frame. Without motion they occupy
+   consecutive rows. The last row contains the actual anchor for the room. */
+.descent {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  isolation: isolate;
+  color: var(--ivory);
+  background: #100e0b;
+}
+.surface,.salon,.floor-copy { position: relative; align-self: start; min-height: 320px; height: var(--screen) }
+.surface,.salon { overflow: hidden; overflow: clip }
+.surface { grid-area: 1/1; z-index: 2; pointer-events: none }
+.salon,.descent .floor-copy { grid-area: 2/1 }
+.salon { background: #130f0a }
+.grounds,.lawn,.lawn::after,.salon-view,.salon-view::after,.reserve-room::after {
+  position: absolute;
+  inset: 0;
+}
+.lawn {
+  overflow: hidden;
+  isolation: isolate;
+  clip-path: inset(0 0 var(--fold, 0px));
+  background: linear-gradient(#1b3343,#a47758 65%,#10221e 71%);
+}
+.evening-sky {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 69%;
+}
+#headline {
+  color: var(--ivory);
+  position: absolute;
+  width: 100%;
+  top: 23%;
+  transform: translateY(-50%);
+  text-align: center;
+  font: 600 8.67vw/.99 "Bodoni Moda", Georgia, serif;
+  letter-spacing: -.05em;
+  white-space: nowrap;
+  text-shadow: 0 2px 22px #12222e29;
+}
+/* The front door is 220 units down each cutout. The two art directions
+   use a different width of the same original negative around that point. */
+.terrace {
+  position: absolute;
+  left: 50%;
+  top: 66.5%;
+  transform: translate(-50%,-41.666667%);
+  width: clamp(100%,150vw,254svh);
+  max-width: none;
+  height: min(66vw,111.76svh);
+}
+.terrace img { width: 100%; height: 100% }
+.lawn::after {
+  content: "";
+  background: linear-gradient(180deg,#0d23342b 0%,transparent 34%,transparent 65%,#0518112b 75%,#0615128a 92%,#0a1413 100%);
+}
+.soil {
+  display: none;
+  position: absolute;
+  top: calc(100% - 1px - var(--fold, 0px));
+  left: -1%;
+  width: 102%;
+  height: clamp(135px,28svh,400px);
+  transform-origin: 50% 0;
+}
+.soil::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 2px);
+  width: 100%;
+  height: 7svh;
+  background: linear-gradient(transparent, #0a1413);
+}
+.soil img { width: 100%; height: 100% }
+.invitation {
+  width: 100%;
+  position: absolute;
+  z-index: 1;
+  bottom: max(4.4%, env(safe-area-inset-bottom));
+  text-align: center;
+  text-shadow: 0 2px 12px #06130970;
+}
+.invitation p {
+  font: 400 clamp(1.7rem,2.75vw,3.8rem)/1.18 var(--serif);
+  letter-spacing: -.031em;
+}
+.descend { display: inline-flex; gap: 1.5em; align-items: center; min-height: 44px }
+.invitation .descend { flex-direction: column; gap: .96em; margin-top: 3.2svh; pointer-events: auto }
+.round {
+  --diameter: clamp(46px,4.1vw,76px);
+  display: grid;
+  place-items: center;
+  grid-template: 1fr / 1fr;
+  width: var(--diameter);
+  height: var(--diameter);
+  border-radius: 50%;
+  border: 1px solid #fff9e9ac;
+  transition: color .25s ease,background .25s ease;
+}
+.round .icon { width: 43%; height: 43%; stroke-width: 1.22 }
+.salon img,.reserve-room img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.salon-view::after,.reserve-room::after {
+  content: "";
+  background: linear-gradient(0deg,#080906f5, #080a08b3 12%,#080b0821 35%,transparent 53%);
+}
+.floor-copy,#bunker.floor-copy {
+  align-self: end;
+  display: flex;
+  gap: 2em;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 var(--inset) clamp(36px,6svh,94px);
+  color: var(--ivory);
+  position: relative;
+  z-index: 1;
+}
+.floor-copy .eyebrow,.commissioning .eyebrow,.admissions .eyebrow { color: var(--gold); font-weight: 550 }
+.floor-copy h2 { font-size: clamp(3.2rem,5.25vw,6.65rem); margin: .35em 0 .11em }
+.floor-copy p:not(.eyebrow) {
+  font: 400 clamp(1rem,1.18vw,1.42rem)/1.55 var(--sans);
+  max-width: 36em;
+  text-wrap: pretty;
+  color: #fff9e9eb;
+}
+.floor-copy .descend { flex: none }
+.reserve-room { position: relative; background: #110e0b }
+.reserve-room > picture { position: absolute; inset: 0 }
+.reserve-room,.reserve-room .floor-copy { height: min(86svh,68vw); min-height: 530px }
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 390px) {
+  .enhanced .surface,.enhanced .salon { position: sticky; top: 0 }
+  .enhanced .soil { display: block }
+  .enhanced .salon,.enhanced .floor-copy { grid-area: 1/1 }
+  .enhanced .floor-copy { margin-top: 164svh }
+  .in-transit :is(.grounds,#headline,.soil,.salon-view) { will-change: transform }
+  .past-garden .invitation { visibility: hidden }
+}
+
+/* The sales particulars */
+.spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6vw;
+  margin: auto;
+  width: min(84%,1500px);
+}
+.commissioning,.admissions {
+  color: var(--ivory);
+  background: var(--night);
+  padding: clamp(80px,9vw,162px) 0;
+}
+.evening main :is(.commissioning,.committee,.admissions,.pantry) h2 {
+  font-size: clamp(3.28rem,5.25vw,6.05rem);
+  margin: .47em 0 .33em;
+  line-height: 1.035;
+  letter-spacing: -.048em;
+}
+.commissioning h2 em,.admissions h2 em { color: #efd6ab }
+.evening main .commissioning h2 { margin-bottom: 0 }
+.commission-copy > p,.committee p:not(.eyebrow),.pantry-copy > p:not(.eyebrow),.admissions legend {
+  font: 400 clamp(1.03rem,1.26vw,1.45rem)/1.66 var(--sans);
+  letter-spacing: -.013em;
+  text-wrap: pretty;
+}
+.commission-copy { max-width: 35em }
+.commission-copy > p.price { font: italic 400 clamp(1.76rem,2.35vw,3rem)/1.1 var(--serif); margin: .9em 0 }
+.actions { display: flex; align-items: center; gap: 1.7rem; flex-wrap: wrap }
+.actions .solid { --fill: var(--ivory); --contrast: var(--night) }
+.actions .text-link { border-color: #d6bd8b77 }
+.committee .text-link:hover { color: var(--brass) }
+.actions .text-link:hover { color: var(--gold) }
+.pantry { display: grid; grid-template-columns: 1fr 1fr }
+.ration { position: relative; overflow: hidden; background: #2b1d13 }
+.ration img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover }
+.pantry-copy { padding: clamp(80px,8vw,130px) clamp(40px,6.2vw,128px) }
+.evening main .pantry h2 { font-size: clamp(2.67rem,4.25vw,5.2rem) }
+.pantry .standing-order { padding-top: 2.45em }
+.pantry .delivery p+p { margin-top: .63em }
+.pantry-copy > p:not(.eyebrow) { max-width: 30em; font-size: clamp(1rem,1.12vw,1.3rem) }
+.committee {
+  --brass: #795722;
+  text-align: center;
+  padding: clamp(84px,9.5vw,176px) var(--inset);
+  border-top: 1px solid var(--hairline);
+  background: #ede8dc;
+}
+.committee p:not(.eyebrow) { max-width: 37em; margin: auto; text-wrap: balance }
+.committee .text-link { margin-top: 1.6rem }
+.admissions { background: radial-gradient(ellipse at 30% 42%,#234236,transparent 58%), var(--night) }
+.portrait { text-align: center }
+.portrait > div {
+  padding: 7px;
+  width: min(80%,480px);
+  margin: auto;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  box-shadow: inset 0 0 0 3px var(--night), inset 0 0 0 4px #dcc4936e, 0 12px 50px #06141388;
+}
+.portrait img { border-radius: 50%; width: 100%; filter: saturate(.85) }
+.portrait figcaption { margin-top: 1.12em; font: italic 400 clamp(1.6rem,2.2vw,2.8rem)/1.12 var(--serif) }
+.portrait figcaption span { display: block; color: var(--gold); font: 500 clamp(.65rem,.84vw,.85rem)/1.55 var(--sans); text-transform: uppercase; letter-spacing: .14em; margin-top: .64rem }
+.admissions legend { max-width: 32em; margin-bottom: 1.62em }
+.admissions fieldset { border-bottom: 1px solid #dcc4935c }
+.admissions fieldset button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: .8em 0 .7em;
+  border-top: 1px solid #dcc4935c;
+  width: 100%;
+  font: 400 clamp(1.55rem,2.17vw,2.8rem)/1.16 var(--serif);
+  letter-spacing: -.019em;
+  transition: color .3s;
+}
+.admissions fieldset .icon { color: var(--gold); width: .87em; height: .87em }
+.evening .footer { max-width: 1440px }
+@media (hover:hover) {
+  .evening .button.apply:hover,.descend:hover .round { color: var(--night); background: var(--ivory) }
+  .admissions button:hover { color: var(--gold) }
+  .admissions button:hover .icon { transform: translate(3px,-3px) }
+  .actions .solid:hover { color: var(--ivory); background: transparent }
+}
+@media (min-aspect-ratio: 2/1) {
+  #headline { top: 21.3%; font-size: min(8.67vw,17svh) }
+  .terrace { top: 67% }
+  .evening .masthead { padding-block: 1.5svh }
+  .evening .brand img { width: clamp(32px,8.5svh,64px) }
+  .invitation p { font-size: min(2.7vw,5.1svh) }
+  .invitation .descend { margin-top: 2svh; flex-direction: row }
+}
+@media (max-aspect-ratio: 23/20) {
+  #headline { font-size: 11.65vw; top: 24.9%; line-height: .96 }
+  #headline span:last-child { display: block }
+}
+@media (max-aspect-ratio: 1/1) {
+  .terrace { width: min(117vw,100svh); height: auto; aspect-ratio: 5/6; transform: translate(-50%,-30.555556%); top: 65% }
+  .terrace img { aspect-ratio: 5/6; height: 100% }
+  .evening-sky { height: 68%; object-fit: cover; object-position: 60% bottom }
+  .reserve-room,.reserve-room .floor-copy { height: 93svh; min-height: 660px }
+  .floor-copy h2 { font-size: clamp(2.9rem,7.2vw,4.3rem) }
+  .floor-copy p:not(.eyebrow) { max-width: 29em }
+  .floor-copy,.evening #bunker { padding-bottom: 6svh }
+}
+@media (max-aspect-ratio: 2/3) {
+  #headline { top: 28.5%; line-height: .93; font-size: min(20.3vw,10.5svh) }
+  #headline span { display: block }
+  #headline span:last-child { padding-top: .135em }
+  .terrace { width: 120vw; top: 65% }
+  .evening-sky { width: 100%; object-position: 53.8% bottom }
+  .lawn::after { background: linear-gradient(#0b20352b,transparent 52%,transparent 65%,#06151299 88%,#0a1413 100%) }
+  .invitation { bottom: 5.2% }
+  .invitation p { font-size: clamp(1.39rem,6.94vw,2.25rem); width: 93%; margin-inline: auto; text-wrap: balance }
+  .invitation .descend { margin-top: 3.36svh; gap: 1em }
+  .invitation p em { display: block }
+  .invitation .descend .round { --diameter: 50px }
+  .soil { height: 20svh }
+}
+@media (max-aspect-ratio: 2/3), (max-width: 700px) and (min-height: 540px) {
+  .descent .floor-copy > * { translate: 0 var(--arrival, 0) }
+  .salon img,.reserve-room img { height: 71%; object-position: 50% 50% }
+  .salon-view::after,.reserve-room::after { background: linear-gradient(0deg,#0c100e 29%, #0c100e8f 38%, transparent 58%) }
+  .floor-copy,.evening #bunker {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding-bottom: 4.7svh;
+    gap: 2.2svh;
+  }
+  .floor-copy h2 { margin: .46em 0 .2em; font-size: clamp(2.1rem, min(10vw,7.4svh),3.6rem); text-wrap: nowrap }
+  .floor-copy p:not(.eyebrow) { line-height: 1.5; font-size: clamp(.9rem,3.8vw,1.03rem) }
+  .floor-copy .descend { gap: 1.25em; font-size: .65rem; flex-direction: row-reverse }
+}
+@media (max-width: 1040px) {
+  .spread { width: 90%; gap: 4vw }
+  .pantry-copy { padding: 64px 4.5vw }
+  .actions { gap: 1rem }
+}
+@media (max-width: 760px) {
+  .evening .masthead { padding: 13px 0 }
+  .evening .masthead nav { color: var(--green) }
+  .evening .masthead nav a { font-weight: 400 }
+  .evening .brand { gap: .6rem }
+  .evening .brand img { width: 43px }
+  .evening .brand span,.evening .menu-toggle { font-size: .62rem }
+  .evening .menu-toggle { gap: .96em }
+  .evening .menu-toggle i { width: 1.5rem }
+  .evening .menu-toggle i::before,.evening .menu-toggle i::after { height: 1px }
+  .evening .eyebrow { font-size: .64rem }
+  .spread,.pantry { grid-template-columns: 1fr; gap: 0 }
+  .spread { width: min(100% - 2 * var(--inset),540px) }
+  .commissioning,.admissions,.committee { padding-block: 68px }
+  .commission-copy { margin-top: 1.3rem }
+  .commission-copy > p,.committee p:not(.eyebrow),.pantry-copy > p:not(.eyebrow),.admissions legend { font-size: 1rem }
+  .evening main :is(.commissioning,.committee,.admissions,.pantry) h2 { font-size: clamp(2.48rem,10.48vw,3.8rem); margin-top: .56em }
+  .actions { gap: 1.4rem }
+  .ration { aspect-ratio: 1.09 }
+  .pantry-copy { padding: 56px var(--inset) 68px; width: min(100%,600px); margin: auto }
+  .pantry .standing-order { padding-top: 1.8rem }
+  .portrait { margin: auto auto 3.3rem }
+  .portrait > div { width: min(62vw,294px) }
+  .portrait figcaption span { font-size: clamp(.58rem,2.44vw,.71rem) }
+  .admissions fieldset button { font-size: 1.43rem }
+}
+@media (max-height: 690px) and (max-aspect-ratio: 2/3) {
+  .evening .masthead { padding-block: 7px }
+  .invitation { bottom: 4% }
+  .invitation .descend { flex-direction: row; margin-top: 2.5svh }
+  .invitation .descend .round { --diameter: 43px }
+  .salon-view::after { background: linear-gradient(0deg,#0c100e 31%, #0c100ec9 41%, transparent 62%) }
+  .floor-copy h2 { font-size: clamp(1.99rem,9.55vw,2.85rem) }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .evening .masthead { padding-block: 1.8svh; border-color: transparent }
+  .evening .brand img { width: 35px }
+  .evening .brand span { font-size: .62rem }
+  .evening .masthead nav a { font-size: .9rem }
+  .evening .masthead.is-open nav { max-height: 78svh; overflow-y: auto }
+  #headline { font-size: min(8.2vw,15.2svh); top: 24.9% }
+  #headline span:last-child { display: inline }
+  .terrace { top: 69%; width: clamp(100%,140vw,232svh); height: 100svh }
+  .invitation { bottom: 3.3% }
+  .invitation p { font-size: 1.23rem }
+  .invitation .descend { flex-direction: row; margin-top: .35rem }
+  .round { --diameter: 39px }
+  .salon-view::after,.reserve-room::after { background: linear-gradient(30deg,#080906f5, #080a0899 45%,transparent 72%) }
+  .floor-copy,.evening #bunker { padding-bottom: 5svh; gap: 1rem }
+  .floor-copy h2 { font-size: min(2.6rem,6.1vw) }
+  .floor-copy p:not(.eyebrow) { font-size: .88rem; max-width: 32em }
+  .floor-copy .descend { gap: .75rem; font-size: .6rem }
+  .reserve-room,.reserve-room .floor-copy { min-height: 340px; height: var(--screen) }
+}

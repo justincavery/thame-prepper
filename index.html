@@ -18,13 +18,8 @@
   <script type="module" src="./main.js"></script>
 </head>
 <body id="top" tabindex="-1">
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
-    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></symbol>
-    <symbol id="cross" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4l16 16"/></symbol>
-    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m15.4 15.4 6 6M6.5 10h7M10 6.5v7"/></symbol>
-  </svg>
+<!-- include symbols -->
+
 
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead wrap">
@@ -198,22 +193,8 @@
           alt="A bottle of Cuvée de Thame, a glass of wine, caviar, sourdough, fresh pasta, Brie and grapes.">
         <figcaption class="caption"><span>Fig. 3</span> A modest emergency ration for two</figcaption>
       </figure>
-      <div class="standing-order">
-        <fieldset>
-          <legend>The Waitrose standing order</legend>
-          <div class="segments">
-            <label><input type="radio" name="frequency" value="weekly" checked><span>Weekly</span></label>
-            <label><input type="radio" name="frequency" value="fortnightly"><span>Fortnightly</span></label>
-            <label><input type="radio" name="frequency" value="monthly"><span>Monthly</span></label>
-          </div>
-        </fieldset>
-        <div class="delivery" aria-live="polite" aria-atomic="true">
-          <p id="frequency-comment">Fresh tagliatelle every week. A very reassuring arrangement.</p>
-          <p><strong id="delivery-total">£385</strong> per delivery</p>
-        </div>
-        <button type="button" class="button solid" data-dialog="manifest">Review Standing Order <svg class="icon" aria-hidden="true"><use href="#out"/></svg></button>
-        <p class="order-status" role="status"></p>
-      </div>
+<!-- include standing-order -->
+
     </section>
 
     <section class="membership forest" id="membership" tabindex="-1" aria-labelledby="membership-heading">
@@ -275,109 +256,7 @@
     </div>
   </dialog>
 
-  <dialog id="charter" aria-labelledby="charter-heading">
-    <div class="sheet-head">
-      <button type="button" data-close aria-label="Close charter" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
-    </div>
-    <div class="sheet">
-      <img class="charter-crest" src="./assets/crest.svg" width="70" height="70" alt="">
-      <p class="eyebrow centred">Thame Preppers Society</p>
-      <h2 id="charter-heading">The Society <em>Charter</em></h2>
-      <ol class="articles">
-        <li><h3>On preparedness</h3><p>Each household shall keep enough provisions for six months and enough chairs for two unexpected guests.</p></li>
-        <li><h3>On emergencies</h3><p>In the event of a power cut, the ice cream shall be dealt with first, starting with the pistachio.</p></li>
-        <li><h3>On neighbours</h3><p>Anyone requiring shelter shall be offered it immediately. Membership may be discussed over pudding.</p></li>
-        <li><h3>On punctuality</h3><p>Whatever happens above ground, dinner is at eight.</p></li>
-      </ol>
-      <a class="button solid" href="/membership" data-close>Apply for Membership <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-    </div>
-  </dialog>
+<!-- include dialogs -->
 
-  <dialog id="plans" aria-labelledby="plans-heading">
-    <div class="sheet-head">
-      <button type="button" data-close aria-label="Close floor plans" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
-      <p class="eyebrow">TPS / A–03 <span class="diamond"></span> The Chiltern</p>
-    </div>
-    <div class="sheet">
-      <h2 id="plans-heading">Floor <em>plans.</em></h2>
-      <fieldset class="segments" aria-label="Bunker level">
-        <label><input type="radio" name="storey" value="club" checked><span>Drawing room</span></label>
-        <label><input type="radio" name="storey" value="reserve"><span>Reserve cellar</span></label>
-      </fieldset>
-      <div class="plan-window">
-        <button type="button" class="plan-plate" aria-label="Enlarge floor plan" aria-pressed="false">
-          <img width="880" height="1056" src="./assets/floor-plans.svg" loading="lazy" alt="">
-          <svg class="icon" aria-hidden="true"><use href="#zoom"/></svg>
-        </button>
-      </div>
-      <div class="plan-keys" aria-live="polite">
-        <ol class="drawing-key" aria-label="Drawing room plan key">
-          <li>Library and fireside seating for eight, including the dog.</li>
-          <li>Private study with gigabit fibre and a very good door.</li>
-          <li>Lift to the orangery, just behind the lemon trees.</li>
-        </ol>
-        <ol class="reserve-key" aria-label="Reserve cellar plan key">
-          <li>Oak racks for 1,200 bottles, excluding the house white.</li>
-          <li>Twin caviar chillers. One for guests, one for emergencies.</li>
-          <li>Tasting bench for the weekly stocktake.</li>
-        </ol>
-      </div>
-      <p class="fine-print">12 m × 6 m per floor. Dimensions in mm. For illustration only.</p>
-    </div>
-  </dialog>
-
-  <dialog id="quote" aria-labelledby="quote-heading">
-    <div class="sheet-head">
-      <button type="button" data-close aria-label="Close quotation" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
-      <p class="eyebrow"><span class="ornament"></span> The works committee</p>
-    </div>
-    <div class="sheet">
-      <h2 id="quote-heading">Your <em>Chiltern.</em></h2>
-      <p class="sheet-copy">Your two-storey bunker includes the orangery, drawing room, gigabit fibre and reserve cellar.</p>
-      <div class="quote-base"><span>The Chiltern</span><strong>£350,000</strong></div>
-      <fieldset id="extras">
-        <legend>Optional necessities</legend>
-        <label><input type="checkbox" value="35000"><span>Satellite internet backup</span><strong>£35,000</strong></label>
-        <label><input type="checkbox" value="45000"><span>Champagne lift to the kitchen</span><strong>£45,000</strong></label>
-        <label><input type="checkbox" value="120000"><span>Heated pool for the Labrador</span><strong>£120,000</strong></label>
-        <label><input type="checkbox" value="200000"><span>Annexe for the in-laws</span><strong>£200,000</strong></label>
-      </fieldset>
-      <div class="total-line">Estimated total <output id="quote-price">£350,000</output></div>
-      <button type="button" id="save-quote" class="button solid">Save Your Quotation <svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
-      <p class="fine-print" id="quote-note" role="status">A fictional quotation. No money changes hands.</p>
-    </div>
-  </dialog>
-
-  <dialog id="manifest" aria-labelledby="manifest-heading">
-    <div class="sheet-head">
-      <button type="button" data-close aria-label="Close standing order" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
-      <p class="eyebrow"><span class="ornament"></span> The quartermaster</p>
-    </div>
-    <div class="sheet">
-      <h2 id="manifest-heading">The <em>standing order.</em></h2>
-      <p id="manifest-lead" class="sheet-copy"></p>
-      <dl class="order-lines"></dl>
-      <div class="total-line">Per delivery <strong id="manifest-total"></strong></div>
-      <p class="committee-note" role="status"></p>
-      <button type="button" id="confirm-order" class="button solid"></button>
-      <p class="fine-print">A fictional service. No orders, payments or details are sent to Waitrose.</p>
-    </div>
-  </dialog>
-
-  <dialog id="admission" aria-labelledby="admission-heading">
-    <div class="sheet-head">
-      <button type="button" data-close aria-label="Close membership card" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
-      <p class="eyebrow"><span class="ornament"></span> Passed unanimously</p>
-    </div>
-    <div class="sheet">
-      <h2 id="admission-heading">Welcome <em>to the Society.</em></h2>
-      <p class="sheet-copy" id="verdict"></p>
-      <canvas id="club-card" width="1440" height="860" role="img" aria-label="Thame Preppers Society membership card"></canvas>
-      <label class="name-label" for="member-name">Name on card <span>(optional, stays on this device)</span></label>
-      <input id="member-name" type="text" maxlength="36" placeholder="The Bearer" autocomplete="off" spellcheck="false">
-      <button type="button" id="save-card" class="button solid">Save Membership Card <svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
-      <p class="fine-print" id="save-note" role="status">Honorary membership of a fictional society.</p>
-    </div>
-  </dialog>
 </body>
 </html>
