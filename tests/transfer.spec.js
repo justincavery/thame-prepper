@@ -91,7 +91,7 @@ test('the published package contains only the intended types of static file', as
   const files = await readdir('dist', { recursive: true })
   expect(files.length).toBeLessThanOrEqual(40)
   for (const file of files) {
-    expect(file).toMatch(/^(?:(?:index|bunker|provisions|membership)\.html|(?:society|square|bunker|provisions|membership)\.jpg|assets(?:[/\\][\w.-]+\.(?:webp|avif|svg|woff2|js|css|txt))?)$/)
+    expect(file).toMatch(/^(?:(?:index|bunker|provisions|membership)\.html|robots\.txt|(?:society|square|bunker|provisions|membership)\.jpg|assets(?:[/\\][\w.-]+\.(?:webp|avif|svg|woff2|js|css|txt))?)$/)
     expect((await stat('dist/' + file)).size).toBeLessThan(1024 * 1024)
   }
 })

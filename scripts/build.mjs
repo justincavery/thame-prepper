@@ -1,6 +1,6 @@
 import { build } from 'vite'
 import { copyFile, readFile, writeFile } from 'node:fs/promises'
-import { cards, square } from './cards.mjs'
+import { cards, metadata } from './cards.mjs'
 
 // A link from a Pages preview or www should point at the public address.
 const site = new URL(process.env.SITE_URL || 'https://thameprepperssociety.co.uk')
@@ -14,16 +14,6 @@ for (const font of ['dmsans', 'newsreader']) {
 }
 
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
-const imageURL = card => new URL('/' + card.id + '.jpg', site).href
-function imageTags(card) {
-  return [
-    '<meta property="og:image" content="' + imageURL(card) + '">',
-    '<meta property="og:image:type" content="image/jpeg">',
-    '<meta property="og:image:width" content="1200">',
-    '<meta property="og:image:height" content="' + (card === square ? 1200 : 630) + '">',
-    '<meta property="og:image:alt" content="' + escape(card.alt) + '">',
-  ]
-}
 
 // Emit complete HTML before the first request. The browser and crawlers receive
 // the same document, with a different title, picture and starting section.
@@ -35,23 +25,13 @@ for (const card of cards) {
   const url = new URL(card.path, site).href
   const title = escape(card.title)
   const description = escape(card.description)
-  const tags = [
-    '<link rel="canonical" href="' + url + '">',
-    '<meta property="og:url" content="' + url + '">',
-    '<meta property="og:title" content="' + title + '">',
-    '<meta property="og:description" content="' + description + '">',
-    ...imageTags(card),
-    ...(home ? imageTags(square) : []),
-    '<meta name="twitter:title" content="' + title + '">',
-    '<meta name="twitter:description" content="' + description + '">',
-    '<meta name="twitter:image" content="' + imageURL(card) + '">',
-    '<meta name="twitter:image:alt" content="' + escape(card.alt) + '">',
-  ]
+  const tags = metadata(card, site).map(({ attribute, tag, value }) =>
+    `<meta ${attribute}="${tag}" content="${escape(value)}">`)
+  tags.unshift(`<link rel="canonical" href="${url}">`)
   let html = template.replace(marker, tags.join('\n  '))
   if (!home) {
     html = html.replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')
       .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + description + '">')
-      .replace('<body id="top">', '<body id="top" data-start="' + card.id + '">')
   }
   await writeFile('dist/' + (home ? 'index' : card.id) + '.html', html)
 }

@@ -34,3 +34,26 @@ export const square = {
   id: 'square',
   alt: 'Thame Preppers Society. The end of the world, in good taste. A Georgian home with its secret underground club.',
 }
+
+// Use the same values for the static HTML and for an in-page navigation.
+// Preserve image order and put each image's dimensions and description next to it.
+export function metadata(card, site) {
+  const imageURL = item => new URL('/' + item.id + '.jpg', site).href
+  const images = card.path === '/' ? [card, square] : [card]
+  return [
+    ['og:url', new URL(card.path, site).href],
+    ['og:title', card.title],
+    ['og:description', card.description],
+    ...images.flatMap(image => [
+      ['og:image', imageURL(image)],
+      ['og:image:type', 'image/jpeg'],
+      ['og:image:width', '1200'],
+      ['og:image:height', image === square ? '1200' : '630'],
+      ['og:image:alt', image.alt],
+    ]),
+    ['twitter:title', card.title],
+    ['twitter:description', card.description],
+    ['twitter:image', imageURL(card)],
+    ['twitter:image:alt', card.alt],
+  ].map(([tag, value]) => ({ attribute: tag.startsWith('og:') ? 'property' : 'name', tag, value }))
+}

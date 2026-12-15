@@ -82,7 +82,7 @@ test('mobile menu is dismissible and the charter leads to membership', async ({ 
   await expect(charter.getByRole('listitem')).toHaveCount(4)
   await charter.getByText('Apply for Membership').click()
   await expect(charter).toBeHidden()
-  await expect(page).toHaveURL(/#membership$/)
+  await expect(page).toHaveURL(/\/membership$/)
   await expect(page.getByRole('button', { name: 'The Labrador' })).toBeInViewport()
   await page.getByText('Back to top').click()
   await expect(page.getByRole('heading', { level: 1 })).toBeInViewport()
@@ -113,7 +113,7 @@ test('the illustrated residence opens, cycles in both directions and returns foc
 
 test('reduced motion starts expanded and every floor remains selectable', async ({ page }) => {
   await page.getByText('Explore the Bunker').click()
-  await expect(page).toHaveURL(/#bunker$/)
+  await expect(page).toHaveURL(/\/bunker$/)
   const slider = page.getByRole('slider')
   await expect(slider).toHaveValue('100')
   await expect(page.locator('.pinned')).toHaveCount(0)
@@ -368,3 +368,35 @@ for (const name of ['society', 'bunker', 'provisions', 'membership']) {
     await expect(page.locator(home ? '#headline' : '#' + name + '-heading')).toBeInViewport()
   })
 }
+
+test('menu links, history and copied URLs keep the correct card without resetting the basket', async ({ page }) => {
+  const site = process.env.SITE_URL || 'https://thameprepperssociety.co.uk'
+  const checkCard = async (path, image) => {
+    const url = new URL(path, site).href
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', url)
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url)
+    await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute('content', new URL(image, site).href)
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', new URL(image, site).href)
+    await expect(page.locator('meta[property="og:image"]')).toHaveCount(path === '/' ? 2 : 1)
+  }
+  await page.setViewportSize(phone)
+  await page.getByText('Menu', { exact: true }).click()
+  const link = page.getByRole('link', { name: 'Provisions', exact: true })
+  await expect(link).toHaveAttribute('href', '/provisions')
+  await link.click()
+  await page.locator('.standing-order .segments').getByText('Monthly').click()
+  await checkCard('/provisions', 'provisions.jpg')
+  await page.getByText('Back to top').click()
+  await checkCard('/', 'society.jpg')
+  await page.getByText('Explore the Bunker').click()
+  await checkCard('/bunker', 'bunker.jpg')
+  await expect(page.locator('#bunker-heading')).toBeInViewport()
+  await page.goBack()
+  await checkCard('/', 'society.jpg')
+  await expect(page.locator('#headline')).toBeInViewport()
+  await page.goBack()
+  await checkCard('/provisions', 'provisions.jpg')
+  await expect(page.locator('#delivery-total')).toHaveText('£1,043')
+  await page.goForward()
+  await checkCard('/', 'society.jpg')
+})

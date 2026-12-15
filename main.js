@@ -1,3 +1,4 @@
+import { cards, metadata } from './scripts/cards.mjs'
 import { createMembershipCard, downloadArtwork, drawQuotation } from './stationery.js'
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -438,13 +439,53 @@ function dialogs() {
   })
 }
 
+// The address bar, copied links and new tabs all use the same shareable URLs.
+// Stay in this document on a normal click so the visitor keeps their selections.
+function sectionLinks() {
+  const destinations = new Map(cards.map(card => [card.path, card.path === '/' ? 'top' : card.id]))
+  destinations.set('/#society', 'society')
+  const destination = path => document.getElementById(destinations.get(path))
+  const canonical = document.querySelector('link[rel=canonical]') || document.createElement('link')
+  const site = canonical.href || location.origin
+  function updateSharing() {
+    const card = cards.find(entry => entry.path === location.pathname)
+    if (!card) return
+    document.title = card.path === '/' ? 'Thame Preppers Society — The end of the world, in good taste.' : card.title
+    canonical.rel = 'canonical'
+    canonical.href = new URL(card.path, site).href
+    if (!canonical.isConnected) document.head.append(canonical)
+    const previous = document.head.querySelectorAll('meta[property^="og:"],meta[name^="twitter:"]')
+    const fixed = ['og:type', 'og:locale', 'og:site_name', 'twitter:card']
+    previous.forEach(tag => {
+      if (!fixed.includes(tag.name || tag.getAttribute('property'))) tag.remove()
+    })
+    for (const { attribute, tag, value } of metadata(card, site)) {
+      const element = document.createElement('meta')
+      element.setAttribute(attribute, tag)
+      element.content = value
+      document.head.append(element)
+    }
+  }
+  if (!canonical.isConnected) updateSharing()
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const link = event.target.closest('a[href^="/"]')
+    if (!link || link.target || link.hasAttribute('download')) return
+    const section = destination(link.getAttribute('href'))
+    if (!section) return
+    event.preventDefault()
+    if (location.href !== link.href) history.pushState(null, '', link.href)
+    updateSharing()
+    section.focus({ preventScroll: true })
+    section.scrollIntoView()
+  })
+  window.addEventListener('popstate', updateSharing)
+  // Preserve explicit anchors and native back/forward scroll restoration.
+  if (!location.hash && location.pathname !== '/' && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    destination(location.pathname)?.scrollIntoView({ behavior: 'instant' })
+  }
+}
 navigation()
 architecturalDrawing()
 dialogs()
-
-// A shared section link opens in place. Preserve explicit anchors and the
-// browser's scroll restoration when returning to the site.
-const start = document.body.dataset.start
-if (start && !location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
-  document.getElementById(start)?.scrollIntoView({ behavior: 'instant' })
-}
+sectionLinks()
