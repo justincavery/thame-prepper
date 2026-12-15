@@ -33,24 +33,40 @@ The browser runs plain HTML, CSS and JavaScript. Vite handles local development 
 | Downloadable stationery | [stationery.js](stationery.js) |
 | Scaled drawing-room and cellar illustrations | [assets/floor-plans.svg](assets/floor-plans.svg) |
 
-## Production and Facebook sharing
+## Live site and sharing
+
+These public links each have a separate Open Graph and X card in the initial HTML. Share the short paths below for section previews. A fragment such as `/#bunker` goes to the same part of the site in the browser, but Facebook ignores the fragment when looking up the picture.
+
+| Share link | 1200 × 630 image for a post |
+| --- | --- |
+| [thameprepperssociety.co.uk](https://thameprepperssociety.co.uk/) | [The residence](sharing/society.png) |
+| [The Chiltern](https://thameprepperssociety.co.uk/bunker) | [The exploded bunker](sharing/bunker.png) |
+| [Provisions](https://thameprepperssociety.co.uk/provisions) | [Eat by Thursday](sharing/provisions.png) |
+| [Membership](https://thameprepperssociety.co.uk/membership) | [What would you save first?](sharing/membership.png) |
+
+There is also a [1200 × 1200 square edition](sharing/square.png). The home page advertises the landscape picture first and the square as an alternative. Each app determines its own crop. The static site serves smaller JPEGs from `public/` for link previews. The lossless PNGs in `sharing/` are for posting directly.
+
+## Cloudflare Pages
+
+The production project is `thame-preppers-society`, with `main` as its production branch. It uses Direct Upload. A GitHub push alone does not publish changes. To prepare and check the production build locally, run
 
 ```sh
 npm run build
 npm run preview
 ```
 
-Publish only the contents of `dist/` at the root of a static site. No application server or Python installation is needed for the build. There is no automatic publishing workflow in this repository.
+The [build script](scripts/build.mjs) generates a static site in `dist/` with absolute HTTPS URLs on `thameprepperssociety.co.uk`. Set `SITE_URL` only to override the public origin for a different deployment. It needs no path or query. No application server or Python installation is needed for the build.
 
-For the public build, set `SITE_URL` to the final HTTPS origin, with no path or query. Replace the reserved example below with the chosen domain.
+To update production, use an authenticated Wrangler session with Cloudflare Pages edit access to the hosting account. From a clean, pushed `main`, run
 
 ```sh
-SITE_URL=https://thame.example npm run build
+npm ci
+npm test
+npm run build
+npx wrangler@4 pages deploy dist --project-name thame-preppers-society --branch main --commit-hash "$(git rev-parse HEAD)"
 ```
 
-The [build script](scripts/build.mjs) writes the canonical link, Open Graph URL and absolute URL for the included 1200 × 630 JPEG. It uses `CF_PAGES_URL` as a fallback for Cloudflare Pages previews. Without either variable the image path remains root-relative for local testing. Before sharing, check the deployed page and `/society.jpg` over HTTPS, then check the link in the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/).
-
-See the [running cost and transfer checks](RUNNING-COST.md) for sizing and hosting assumptions.
+Verify the four public links and their `og:image` URLs. For a cached preview, use the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) to request a fresh scrape. See the [running cost and transfer checks](RUNNING-COST.md) for sizing and hosting assumptions.
 
 ## Tests
 
@@ -83,4 +99,4 @@ python3 -m venv .venv
 npm run social
 ```
 
-The last command alone rebuilds [the sharing image](public/society.jpg) from [its layout](illustration/social.html) in headless Chrome. Check the generated images and rerun the tests before committing changes to them.
+The last command alone rebuilds all sharing JPEGs and PNGs from [the card layouts](illustration/social.html) and [card definitions](scripts/cards.mjs) in headless Chrome. Check the generated images and rerun the tests before committing changes to them.

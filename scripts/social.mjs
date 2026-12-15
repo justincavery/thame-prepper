@@ -1,16 +1,26 @@
-// Rebuild the static sharing image only when the illustration or type changes.
+// Render light JPEGs for crawlers and lossless PNGs for sharing directly.
 import { chromium } from '@playwright/test'
+import { mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { cards, square } from './cards.mjs'
 
+const file = path => fileURLToPath(new URL('../' + path, import.meta.url))
+await mkdir(file('sharing'), { recursive: true })
 const thame = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome', headless: true })
 try {
-  const page = await thame.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' })
-  await page.goto(new URL('../illustration/social.html', import.meta.url).href)
-  await page.evaluate(() => Promise.all([document.fonts.ready, ...Array.from(document.images, image => image.decode())]))
-  await page.screenshot({
-    path: fileURLToPath(new URL('../public/society.jpg', import.meta.url)),
-    type: 'jpeg', quality: 91,
-  })
+  const page = await thame.newPage({ reducedMotion: 'reduce', deviceScaleFactor: 1 })
+  for (const card of [...cards, square]) {
+    const { id } = card
+    await page.setViewportSize({ width: 1200, height: card === square ? 1200 : 630 })
+    await page.goto(new URL('../illustration/social.html#' + id, import.meta.url).href)
+    await page.locator('#' + id).waitFor()
+    await page.evaluate(() => Promise.all([
+      document.fonts.ready,
+      ...Array.from(document.querySelectorAll(':target img'), image => image.decode()),
+    ]))
+    await page.screenshot({ path: file('public/' + id + '.jpg'), type: 'jpeg', quality: 91 })
+    await page.screenshot({ path: file('sharing/' + id + '.png') })
+  }
 } finally {
   await thame.close()
 }

@@ -1,19 +1,56 @@
 <!doctype html>
 <html lang="en-GB">
 <meta charset="utf-8">
-<title>Thame Preppers Society sharing plate</title>
+<title>Thame Preppers Society sharing plates</title>
 <link rel="stylesheet" href="../styles.css">
 <style>
   body { box-sizing: border-box; width: 1200px; height: 630px; padding: 23px }
-  .plate { height: 100%; padding: 34px 34px 34px 53px; display: flex; align-items: center; border: 1.5px solid #927946; outline: 1px solid #927946; outline-offset: -8px }
+  .plate { height: 100%; padding: 34px 34px 34px 53px; display: flex; align-items: center; border: 1.5px solid #927946; outline: 1px solid #927946; outline-offset: -8px; position: relative; overflow: hidden }
   .copy { width: 428px; position: relative; z-index: 1; flex: none }
-  h1 { font-size: 87px; line-height: .96; letter-spacing: -.05em; margin: .64em 0 .45em -.035em }
+  h1 { font-size: 87px; line-height: .96; letter-spacing: -.05em; margin: .64em 0 .45em -.035em; white-space: nowrap }
   .brand { font-size: 28px }
   .eyebrow { font-size: 11.6px }
   .house { width: 645px; flex: none }
+  body:has(#square:target) { height: 1200px; padding: 32px }
+  .plate:not(:target) { display: none }
+  #square { flex-direction: column; justify-content: center; padding: 0; text-align: center }
+  #square .brand { font-size: 42px }
+  #square h1 { margin: 46px 0 24px; font-size: 103px; line-height: 1.01 }
+  #square .house { width: 900px }
+  #square .eyebrow { margin-top: 21px; font-size: 17px }
+  #bunker .copy { width: 550px }
+  #bunker h1 { font-size: 91px }
+  #bunker .drawing {
+    position: absolute;
+    inset: 7px 7px 7px auto;
+    width: 53%;
+    background:
+      linear-gradient(90deg, var(--paper), transparent 40%),
+      linear-gradient(90deg,#253b2d14 1px, transparent 1px),
+      linear-gradient(#253b2d14 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px, 28px 28px;
+  }
+  .drawing img { width: 577px; position: absolute; right: 33px }
+  .drawing .roof { top: 12px }
+  .drawing .lounge { top: 172px }
+  .drawing .reserve-level { top: 336px }
+  .drawing svg { width: 577px; position: absolute; right: 33px; top: 12px }
+  #provisions .copy { width: 522px }
+  #provisions h1 { font-size: 86px }
+  #provisions h1 em { font-size: .89em }
+  #provisions .basket { flex: none; width: 565px }
+  #membership { background: var(--green); color: var(--paper); border-color: var(--gold); outline-color: var(--gold); justify-content: center; text-align: center; padding: 0 }
+  body:has(#membership:target) { background: var(--green) }
+  #membership .copy { width: auto; margin-top: -60px }
+  #membership .skyline { position: absolute; bottom: -1px; width: 100%; opacity: .63 }
+  #membership .insignia { display: flex; justify-content: center; gap: 48px; margin: 29px auto 0 }
+  #membership .insignia img { width: 170px }
+  #membership .eyebrow { color: var(--gold); font-size: 18px }
+  #membership h1 { font-size: 94px; margin: 30px 0 0 }
+  #membership h1 em { color: #f0dbaf }
 </style>
 <body>
-  <div class="plate">
+  <div class="plate" id="society">
     <div class="copy">
       <div class="brand">
         <img src="../assets/crest.svg" width="72" height="72" alt="">
@@ -23,6 +60,56 @@
       <p class="eyebrow"><span class="ornament"></span> Thame, Oxfordshire <span class="diamond"></span> Est. 2012</p>
     </div>
     <img class="house" src="../assets/art/residence-1320.webp" alt="">
+  </div>
+  <div class="plate" id="square">
+    <div class="brand">
+      <img src="../assets/crest.svg" width="112" height="112" alt="">
+      <span>Thame Preppers<small>Society</small></span>
+    </div>
+    <h1>The end of the world,<br><em>in good taste.</em></h1>
+    <img class="house" src="../assets/art/residence-1320.webp" alt="">
+    <p class="eyebrow centred">Thame, Oxfordshire <span class="diamond"></span> Est. 2012</p>
+  </div>
+  <div class="plate" id="bunker">
+    <div class="copy">
+      <div class="brand">
+        <img src="../assets/crest.svg" width="72" height="72" alt="">
+        <span>Thame Preppers<small>Society</small></span>
+      </div>
+      <h1>A home<br>beneath<br><em>your home.</em></h1>
+      <p class="eyebrow"><span class="ornament"></span> The Chiltern <span class="diamond"></span> From £350,000</p>
+    </div>
+    <div class="drawing">
+      <svg viewBox="0 0 800 775" fill="none" stroke="#3b513c" stroke-width="1.5" stroke-dasharray="6 6">
+        <path d="M62 192v453M742 221v453M519 284v453M285 125v453"/>
+      </svg>
+      <img class="reserve-level" src="../assets/art/plan-reserve-1440.webp" alt="">
+      <img class="lounge" src="../assets/art/plan-club-1440.webp" alt="">
+      <img class="roof" src="../assets/art/plan-orangery-1440.webp" alt="">
+    </div>
+  </div>
+  <div class="plate" id="provisions">
+    <div class="copy">
+      <div class="brand">
+        <img src="../assets/crest.svg" width="72" height="72" alt="">
+        <span>Thame Preppers<small>Society</small></span>
+      </div>
+      <h1>Six months’<br>provisions.<br><em>Eat by Thursday.</em></h1>
+      <p class="eyebrow"><span class="ornament"></span> The Waitrose standing order</p>
+    </div>
+    <img class="basket" src="../assets/art/provisions-1400.webp" alt="">
+  </div>
+  <div class="plate" id="membership">
+    <img class="skyline" src="../assets/art/thame-2000.webp" alt="">
+    <div class="copy">
+      <p class="eyebrow centred">Thame Preppers Society</p>
+      <div class="insignia">
+        <img src="../assets/wine.svg" alt="">
+        <img src="../assets/silver.svg" alt="">
+        <img src="../assets/labrador.svg" alt="">
+      </div>
+      <h1>What would you<br><em>save first?</em></h1>
+    </div>
   </div>
 </body>
 </html>

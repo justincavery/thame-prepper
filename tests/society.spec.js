@@ -323,14 +323,48 @@ test('axe checks the main page and each open dialog for accessibility issues', a
   expect(results).toEqual({})
 })
 
-test('all sections have valid links and the Facebook image is available', async ({ page }) => {
+test('all sections have valid links', async ({ page }) => {
   const missing = await page.locator('a[href^="#"]').evaluateAll(links => links.map(a => a.hash.slice(1)).filter(id => !document.getElementById(id)))
   expect(missing).toEqual([])
-  const dimensions = await page.evaluate(async () => {
-    const preview = new Image()
-    preview.src = document.querySelector('meta[property="og:image"]').content
-    await preview.decode()
-    return [preview.naturalWidth, preview.naturalHeight]
-  })
-  expect(dimensions).toEqual([1200, 630])
 })
+
+for (const name of ['society', 'bunker', 'provisions', 'membership']) {
+  test('the ' + name + ' share link has static metadata, working images and the correct landing position', async ({ page }) => {
+    const home = name === 'society'
+    const path = home ? '/' : '/' + name
+    const site = process.env.SITE_URL || 'https://thameprepperssociety.co.uk'
+    const canonical = new URL(path, site).href
+    await page.setViewportSize(phone)
+    const response = await page.goto(path)
+    const source = await response.text()
+    // Confirm the initial HTML includes everything a crawler needs without JS.
+    expect(source).toContain('<meta property="og:url" content="' + canonical + '">')
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', canonical)
+    for (const tag of ['title', 'description', 'image', 'image:alt']) {
+      const value = await page.locator('meta[property="og:' + tag + '"]').first().getAttribute('content')
+      expect(value.length).toBeGreaterThan(10)
+      await expect(page.locator('meta[name="twitter:' + tag + '"]')).toHaveAttribute('content', value)
+    }
+    const ids = home ? ['society', 'square'] : [name]
+    await expect(page.locator('meta[property="og:image"]')).toHaveCount(ids.length)
+    for (const [i, id] of ids.entries()) {
+      const imageURL = new URL(id + '.jpg', site).href
+      expect(source).toContain('<meta property="og:image" content="' + imageURL + '">')
+      const tag = property => page.locator('meta[property="og:image' + property + '"]').nth(i)
+      const height = id === 'square' ? 1200 : 630
+      await expect(tag('')).toHaveAttribute('content', imageURL)
+      await expect(tag(':type')).toHaveAttribute('content', 'image/jpeg')
+      await expect(tag(':height')).toHaveAttribute('content', String(height))
+      await expect(tag(':width')).toHaveAttribute('content', '1200')
+      const dimensions = await page.evaluate(async url => {
+        const preview = new Image()
+        preview.src = new URL(url).pathname // Stay on the local server.
+        await preview.decode()
+        return [preview.naturalWidth, preview.naturalHeight]
+      }, imageURL)
+      expect(dimensions).toEqual([1200, height])
+    }
+    await page.evaluate(() => document.fonts.ready)
+    await expect(page.locator(home ? '#headline' : '#' + name + '-heading')).toBeInViewport()
+  })
+}

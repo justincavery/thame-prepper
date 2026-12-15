@@ -441,3 +441,10 @@ function dialogs() {
 navigation()
 architecturalDrawing()
 dialogs()
+
+// A shared section link opens in place. Preserve explicit anchors and the
+// browser's scroll restoration when returning to the site.
+const start = document.body.dataset.start
+if (start && !location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+  document.getElementById(start)?.scrollIntoView({ behavior: 'instant' })
+}
